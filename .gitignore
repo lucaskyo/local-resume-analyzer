@@ -1,3 +1,4 @@
 resumes/*.pdf
 positions/*.pdf
 output/*.pdf
+__pycache__/

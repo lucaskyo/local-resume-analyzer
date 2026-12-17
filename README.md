@@ -17,6 +17,7 @@ An AI-powered **Human Resources recruiting assistant** that uses Ollama (`qwen2.
 - **Interactive CLI**: Simple terminal prompt to select which resume you want to analyze.
 - **Privacy-First**: Runs 100% locally via Ollama with no external API calls or data sharing.
 - **PDF Report Export**: Saves each generated review in the `output` folder.
+- **Verifiable Keyword Evidence**: Shows only job-description keywords that also occur in the resume, with matching performed case-insensitively and ignoring accents and whitespace differences.
 
 ## 📊 Review Structure
 
@@ -24,6 +25,9 @@ An AI-powered **Human Resources recruiting assistant** that uses Ollama (`qwen2.
 2. **General Impression and Positioning**
 3. **Strengths for the Position**
 4. **Interview Questions**
+
+Requirements and strengths include matching keywords copied from the job description and checked against the resume text. These are literal keyword matches, not semantic citations; a missing match is shown explicitly.
+The analysis uses Ollama temperature `0` to make structured output more consistent. This does not guarantee factual correctness, so review the report before making decisions.
 
 
 ## 💻 System Requirements
@@ -74,10 +78,18 @@ python main.py
 ├── positions/         # Job description PDF files
 ├── output/            # Generated review PDFs
 ├── main.py         # Main CLI application logic & PDF processing
+├── test_main.py       # Focused tests for keyword evidence
 ├── requirements.txt   # Required Python dependencies
 └── README.md          # Project documentation
 ```
+Run the tests with:
+
+```bash
+python -m unittest -v
+```
+
 ## ⚠️ Important Considerations
 - Text Layer Required: Scanned image-only PDFs without an embedded text layer are not supported.
+- Keyword Evidence: Matching is based on keywords appearing in both extracted PDF texts. Synonyms and semantic equivalents are not counted as citations.
 - Local LLM Reliance: Quality depends entirely on the local Ollama model's generation capabilities.
 - Advisory Nature: Generated reviews are AI-assisted recommendations and should be reviewed before taking professional decisions.
